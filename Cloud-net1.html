@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours : Le Cloud Computing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', Arial, sans-serif; margin: 0; padding: 0; background-color: #f8f9fa; color: #333; line-height: 1.6; }
+        header { background-color: #007bff; color: white; padding: 40px 20px; text-align: center; }
+        h1 { margin: 0; font-size: 2.5em; }
+        header p { font-size: 1.2em; margin-top: 10px; }
+        nav { background-color: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        nav ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; flex-wrap: wrap; }
+        nav li { margin: 0; }
+        nav a { display: block; padding: 15px 20px; color: #007bff; text-decoration: none; font-weight: bold; transition: background-color 0.3s, color 0.3s; }
+        nav a:hover { background-color: #007bff; color: white; }
+        section { max-width: 1200px; margin: 40px auto; padding: 20px; background-color: white; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        section:nth-child(even) { background-color: #e9f7ff; }
+        h2 { color: #007bff; border-bottom: 3px solid #007bff; padding-bottom: 10px; }
+        h3 { color: #0056b3; }
+        img { max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin: 20px auto; display: block; }
+        iframe { display: block; margin: 30px auto; }
+        ul { list-style-type: disc; margin-left: 30px; }
+        .quiz { background-color: #f0f8ff; padding: 15px; border-radius: 8px; margin-top: 20px; }
+        .quiz h4 { margin-top: 0; }
+        .quiz form { margin-bottom: 10px; }
+        .quiz button { background-color: #007bff; color: white; border: none; padding: 10px; cursor: pointer; border-radius: 5px; }
+        .quiz button:hover { background-color: #0056b3; }
+        .feedback { display: none; margin-top: 10px; padding: 10px; border-radius: 5px; }
+        .correct { background-color: #d4edda; color: #155724; }
+        .incorrect { background-color: #f8d7da; color: #721c24; }
+        @media (max-width: 768px) { nav ul { flex-direction: column; } header { padding: 30px 10px; } h1 { font-size: 2em; } iframe { width: 100%; height: auto; } }
+    </style>
+    <script>
+        function checkQuiz(quizId, correctAnswer) {
+            const form = document.getElementById(quizId);
+            const selected = form.querySelector('input[name="answer"]:checked');
+            const feedback = form.nextElementSibling;
+            if (selected) {
+                if (selected.value === correctAnswer) {
+                    feedback.classList.add('correct');
+                    feedback.innerHTML = 'Correct ! ' + feedback.dataset.explanation;
+                } else {
+                    feedback.classList.add('incorrect');
+                    feedback.innerHTML = 'Incorrect. ' + feedback.dataset.explanation;
+                }
+                feedback.style.display = 'block';
+            }
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Cours : Le Cloud Computing</h1>
+        <p>M.KANDE - Pour tous publics, de débutant zéro à expert hero (Version détaillée avec exemples et quizzes)</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#principes">Principes généraux</a></li>
+            <li><a href="#modeles-service">Modèles de service</a></li>
+            <li><a href="#modeles-deploiement">Modèles de déploiement</a></li>
+            <li><a href="#fournisseurs">Fournisseurs principaux</a></li>
+            <li><a href="#debutant">Niveau débutant</a></li>
+            <li><a href="#intermediaire">Niveau intermédiaire</a></li>
+            <li><a href="#avance">Niveau avancé</a></li>
+            <li><a href="#expert">Niveau expert</a></li>
+            <li><a href="#exemples">Exemples dans la vie courante</a></li>
+            <li><a href="#activites">Activités pratiques</a></li>
+            <li><a href="#conclusion">Conclusion</a></li>
+        </ul>
+    </nav>
+    <section id="introduction">
+        <h2>Introduction</h2>
+        <p>Le cloud computing est une technologie qui permet d'accéder à des ressources informatiques comme des serveurs, du stockage, des bases de données, des logiciels et des réseaux via internet, sans avoir besoin d'investir dans du matériel physique local. Imaginez que au lieu d'acheter un ordinateur puissant pour stocker vos photos, vous utilisez un service en ligne comme Google Photos, qui stocke tout sur des serveurs distants. Cela rend les ressources accessibles de n'importe où, avec une connexion internet.</p>
+        <p>Historiquement, le cloud a émergé dans les années 2000 avec des pionniers comme Amazon Web Services (AWS) lancé en 2006. Les avantages incluent la réduction des coûts (payez seulement ce que vous utilisez), la scalabilité (augmentez les ressources en quelques clics), la fiabilité (redondance des données) et la collaboration (partage facile). Par exemple, pendant la pandémie de COVID-19, de nombreuses entreprises ont migré vers le cloud pour supporter le télétravail, comme Zoom qui utilise le cloud pour gérer des millions de réunions simultanées.</p>
+        <p>Cependant, des défis existent comme la sécurité des données, la dépendance à internet et les coûts imprévus si mal gérés.</p>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Sch%C3%A9ma-Cloud-Computing.png" alt="Schéma général du cloud computing">
+        <p>Regardez cette vidéo d'introduction sur le cloud computing :</p>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/qeG-_0SHqT0" title="Introduction au Cloud Computing" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <div class="quiz">
+            <h4>Quiz 1 : Bases du cloud</h4>
+            <form id="quiz-intro">
+                <p>Quelle est la principale caractéristique du cloud computing ?</p>
+                <label><input type="radio" name="answer" value="a"> Accès local uniquement</label><br>
+                <label><input type="radio" name="answer" value="b"> Ressources via internet</label><br>
+                <label><input type="radio" name="answer" value="c"> Matériel physique obligatoire</label><br>
+                <button type="button" onclick="checkQuiz('quiz-intro', 'b')">Soumettre</button>
+            </form>
+            <div class="feedback" data-explanation="Le cloud permet d'accéder à des ressources via internet, sans matériel local."></div>
+        </div>
+    </section>
+    <section id="principes">
+        <h2>Principes généraux du cloud computing</h2>
+        <p>Le cloud repose sur plusieurs principes clés. La virtualisation permet de diviser un serveur physique en plusieurs machines virtuelles (VM), chacune agissant comme un ordinateur indépendant. Par exemple, sur un seul serveur puissant, vous pouvez running plusieurs VM pour différents projets, optimisant l'utilisation des ressources.</p>
+        <p>L'élasticité signifie que les ressources s'ajustent automatiquement à la demande. Imaginez un site e-commerce comme Amazon pendant le Black Friday : le cloud ajoute automatiquement plus de serveurs pour gérer le trafic accru, puis les réduit après.</p>
+        <p>Le paiement à l'usage est comme un compteur d'électricité : vous payez pour ce que vous consommez. Pas de coûts initiaux énormes. D'autres principes incluent la haute disponibilité (serveurs redondants pour éviter les pannes) et la gestion automatisée.</p>
+        <p>Exemple : Une startup peut démarrer avec un petit serveur cloud à bas coût, et scaler à mesure qu'elle grandit, sans acheter de hardware.</p>
+        <img src="https://www.researchgate.net/publication/351123585/figure/fig11/AS:1017510073741323@1619604714879/Schema-Cloud-Computing.png" alt="Schéma des principes du cloud">
+        <p>Pour une explication détaillée :</p>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/RwbIMBSr8o8" title="Le cloud computing expliqué en 7 minutes" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <div class="quiz">
+            <h4>Quiz 2 : Principes</h4>
+            <form id="quiz-principes">
+                <p>Qu'est-ce que l'élasticité dans le cloud ?</p>
+                <label><input type="radio" name="answer" value="a"> Ressources fixes</label><br>
+                <label><input type="radio" name="answer" value="b"> Ajustement automatique à la demande</label><br>
+                <label><input type="radio" name="answer" value="c"> Paiement fixe</label><br>
+                <button type="button" onclick="checkQuiz('quiz-principes', 'b')">Soumettre</button>
+            </form>
+            <div class="feedback" data-explanation="L'élasticité permet d'ajuster les ressources en temps réel selon les besoins."></div>
+        </div>
+    </section>
+    <section id="modeles-service">
+        <h2>Modèles de service</h2>
+        <p>Les modèles de service définissent ce que le fournisseur gère pour vous.</p>
+        <h3>IaaS (Infrastructure as a Service)</h3>
+        <p>Fournit l'infrastructure de base comme des VM, stockage et réseaux. Vous gérez le logiciel. Exemple : AWS EC2, où vous lancez une VM Linux et installez votre propre serveur web. Idéal pour les développeurs qui veulent du contrôle total.</p>
+        <h3>PaaS (Platform as a Service)</h3>
+        <p>Fournit une plateforme pour développer et déployer des apps sans gérer l'infrastructure. Exemple : Heroku, où vous uploadez votre code et il gère le scaling, les mises à jour OS. Parfait pour les apps web rapides.</p>
+        <h3>SaaS (Software as a Service)</h3>
+        <p>Applications prêtes à l'emploi accessibles via web. Exemple : Microsoft Office 365, où vous utilisez Word en ligne sans installation. Convient aux utilisateurs finaux.</p>
+        <img src="https://www.stackscale.com/wp-content/uploads/2020/04/cloud-service-models-iaas-paas-saas-stackscale.jpg" alt="Modèles IaaS, PaaS, SaaS">
+        <p>Mise en œuvre : Pour un blog, utilisez SaaS comme WordPress.com ; pour un app custom, PaaS comme Google App Engine.</p>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/Cd82kSqYzH4" title="Cloud Computing for Beginners" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <div class="quiz">
+            <h4>Quiz 3 : Modèles de service</h4>
+            <form id="quiz-modeles-service">
+                <p>Quel modèle fournit des applications prêtes à l'emploi ?</p>
+                <label><input type="radio" name="answer" value="a"> IaaS</label><br>
+                <label><input type="radio" name="answer" value="b"> PaaS</label><br>
+                <label><input type="radio" name="answer" value="c"> SaaS</label><br>
+                <button type="button" onclick="checkQuiz('quiz-modeles-service', 'c')">Soumettre</button>
+            </form>
+            <div class="feedback" data-explanation="SaaS offre des logiciels comme Gmail ou Netflix, accessibles directement."></div>
+        </div>
+    </section>
+    <section id="modeles-deploiement">
+        <h2>Modèles de déploiement</h2>
+        <p>Ces modèles définissent comment le cloud est déployé.</p>
+        <h3>Cloud Public</h3>
+        <p>Services partagés par un fournisseur tiers, accessibles à tous. Exemple : AWS, abordable mais moins sécurisé pour données sensibles. Utilisé par Netflix pour son streaming.</p>
+        <h3>Cloud Privé</h3>
+        <p>Dédié à une seule organisation, souvent on-premise ou hébergé. Exemple : Une banque utilise un cloud privé pour la conformité réglementaire, comme avec VMware.</p>
+        <h3>Cloud Hybride</h3>
+        <p>Combinaison de public et privé. Exemple : Une entreprise stocke des données sensibles en privé et utilise le public pour le computing burst. Microsoft Azure Hybrid est populaire.</p>
+        <p>Avantages : Public pour coût bas, privé pour sécurité, hybride pour flexibilité. Inconvénients : Public peut avoir des risques de sécurité, privé est cher, hybride complexe à gérer.</p>
+        <img src="https://www.researchgate.net/publication/220308646/figure/fig1/AS:305557434060800@1449861977251/Cloud-Computing-Service-Schema.png" alt="Modèles de déploiement">
+        <div class="quiz">
+            <h4>Quiz 4 : Modèles de déploiement</h4>
+            <form id="quiz-modeles-deploiement">
+                <p>Quel modèle combine public et privé ?</p>
+                <label><input type="radio" name="answer" value="a"> Public</label><br>
+                <label><input type="radio" name="answer" value="b"> Hybride</label><br>
+                <label><input type="radio" name="answer" value="c"> Privé</label><br>
+                <button type="button" onclick="checkQuiz('quiz-modeles-deploiement', 'b')">Soumettre</button>
+            </form>
+            <div class="feedback" data-explanation="Le hybride offre le meilleur des deux mondes pour scalabilité et sécurité."></div>
+        </div>
+    </section>
+    <section id="fournisseurs">
+        <h2>Fournisseurs principaux</h2>
+        <p>Les leaders du marché incluent :</p>
+        <ul>
+            <li><strong>AWS (Amazon Web Services)</strong> : Leader avec plus de 200 services, fort en IA et big data. Exemple : Utilisé par Airbnb pour gérer des millions de listings.</li>
+            <li><strong>Microsoft Azure</strong> : Intégré avec Windows, bon pour entreprises. Exemple : Walmart l'utilise pour son e-commerce.</li>
+            <li><strong>Google Cloud Platform (GCP)</strong> : Excellent en data analytics et ML. Exemple : Spotify pour analyser les habitudes d'écoute.</li>
+        </ul>
+        <p>Pour choisir : Comparez prix, services, et intégrations. AWS est polyvalent, Azure pour Microsoft users, GCP pour data-heavy.</p>
+        <img src="https://cloudfresh.com/wp-content/uploads/2024/02/gcp_azure_aws_blog_cloudfresh.png" alt="Fournisseurs AWS, Azure, Google Cloud">
+        <div class="quiz">
+            <h4>Quiz 5 : Fournisseurs</h4>
+            <form id="quiz-fournisseurs">
+                <p>Quel fournisseur est leader en IA et big data ?</p>
+                <label><input type="radio" name="answer" value="a"> Azure</label><br>
+                <label><input type="radio" name="answer" value="b"> AWS</label><br>
+                <label><input type="radio" name="answer" value="c"> GCP</label><br>
+                <button type="button" onclick="checkQuiz('quiz-fournisseurs', 'b')">Soumettre</button>
+            </form>
+            <div class="feedback" data-explanation="AWS offre une large gamme de services IA comme SageMaker."></div>
+        </div>
+    </section>
+    <section id="debutant">
+        <h2>Niveau débutant : Les bases</h2>
+        <p>Commencez par comprendre les termes de base. Un data center est un bâtiment rempli de serveurs. Le cloud est comme louer de l'espace dans ces data centers distants.</p>
+        <p>Pourquoi migrer ? Pour éviter les coûts de maintenance hardware. Exemple : Au lieu d'acheter un disque dur pour backups, utilisez Google Drive.</p>
+        <p>Premier pas : Créez un compte gratuit sur AWS (Free Tier) et explorez le stockage S3 pour uploader des fichiers.</p>
+        <ul>
+            <li>Apprenez les concepts : VM, stockage objet vs bloc.</li>
+            <li>Exemple : Stockez des photos sur Dropbox (SaaS basique).</li>
+        </ul>
+        <img src="https://www.researchgate.net/publication/304292995/figure/fig1/AS:713457888399360@1547113024038/Schema-of-cloud-computing-accessibility.png" alt="Accès au cloud pour débutants">
+        <div class="quiz">
+            <h4>Quiz 6 : Débutant</h4>
+            <form id="quiz-debutant">
+                <p>Pourquoi migrer vers le cloud ?</p>
+                <label><input type="radio" name="answer" value="a"> Augmenter les coûts</label><br>
+                <label><input type="radio" name="answer" value="b"> Réduire la maintenance</label><br>
+                <label><input type="radio" name="answer" value="c"> Limiter l'accès</label><br>
+                <button type="button" onclick="checkQuiz('quiz-debutant', 'b')">Soumettre</button>
+            </form>
+            <div class="feedback" data-explanation="Le cloud réduit les coûts de hardware et maintenance."></div>
+        </div>
+    </section>
+    <section id="intermediaire">
+        <h2>Niveau intermédiaire : Services essentiels</h2>
+        <p>Explorez le stockage : S3 sur AWS pour objets (fichiers), EBS pour blocs (disques). Exemple : Stockez des logs d'app dans S3, scalable et durable.</p>
+        <p>Bases de données : RDS pour SQL géré. Exemple : Une app e-commerce utilise RDS pour stocker les commandes clients.</p>
+        <p>Computing : EC2 pour VM. Apprenez l'auto-scaling : Groupe qui ajoute des instances si CPU > 70%.</p>
+        <ul>
+            <li>Gestion IAM pour permissions : Créez des rôles pour users.</li>
+            <li>Intégrez avec on-premise via VPN.</li>
+        </ul>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/xU3I2ZZiU5Y" title="Introduction au Cloud" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <div class="quiz">
+            <h4>Quiz 7 : Intermédiaire</h4>
+            <form id="quiz-intermediaire">
+                <p>Quel service AWS pour le stockage objet ?</p>
+                <label><input type="radio" name="answer" value="a"> EC2</label><br>
+                <label><input type="radio" name="answer" value="b"> S3</label><br>
+                <label><input type="radio" name="answer" value="c"> RDS</label><br>
+                <button type="button" onclick="checkQuiz('quiz-intermediaire', 'b')">Soumettre</button>
+            </form>
+            <div class="feedback" data-explanation="S3 est pour le stockage scalable d'objets comme fichiers."></div>
+        </div>
+    </section>
+    <section id="avance">
+        <h2>Niveau avancé : Architecture et optimisation</h2>
+        <p>Concevez des architectures : Utilisez load balancers pour distribuer le trafic. Exemple : Un site web avec ELB (Elastic Load Balancing) devant plusieurs EC2.</p>
+        <p>Auto-scaling et monitoring avec CloudWatch. Optimisez coûts en utilisant spot instances (moins chères mais interruptibles).</p>
+        <p>Sécurité : Implémentez VPC (Virtual Private Cloud), encryption avec KMS, et firewalls.</p>
+        <ul>
+            <li>DevOps : Utilisez CI/CD avec CodePipeline.</li>
+            <li>Conteneurs avec Docker et orchestration Kubernetes sur EKS.</li>
+        </ul>
+        <div class="quiz">
+            <h4>Quiz 8 : Avancé</h4>
+            <form id="quiz-avance">
+                <p>Quel outil pour l'orchestration de conteneurs ?</p>
+                <label><input type="radio" name="answer" value="a"> Kubernetes</label><br>
+                <label><input type="radio" name="answer" value="b"> S3</label><br>
+                <label><input type="radio" name="answer" value="c"> RDS</label><br>
+                <button type="button" onclick="checkQuiz('quiz-avance', 'a')">Soumettre</button>
+            </form>
+            <div class="feedback" data-explanation="Kubernetes gère les conteneurs à grande échelle."></div>
+        </div>
+    </section>
+    <section id="expert">
+        <h2>Niveau expert : Stratégies hero</h2>
+        <p>Migrez des systèmes entiers : Utilisez AWS Migration Hub pour transférer des apps on-premise.</p>
+        <p>Optimisation coûts : Analysez avec Cost Explorer, utilisez reserved instances pour économies.</p>
+        <p>Compliance : Assurez GDPR avec encryption et audits. Intégrez AI/ML : Utilisez SageMaker pour modèles prédictifs.</p>
+        <ul>
+            <li>Multi-cloud : Utilisez AWS et Azure pour éviter vendor lock-in.</li>
+            <li>Serverless : Lambda pour code sans serveurs, exemple : API sans gestion infra.</li>
+        </ul>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/mzDfPIn6YRs" title="C'est quoi le cloud ?" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <div class="quiz">
+            <h4>Quiz 9 : Expert</h4>
+            <form id="quiz-expert">
+                <p>Quel service pour le serverless sur AWS ?</p>
+                <label><input type="radio" name="answer" value="a"> EC2</label><br>
+                <label><input type="radio" name="answer" value="b"> Lambda</label><br>
+                <label><input type="radio" name="answer" value="c"> S3</label><br>
+                <button type="button" onclick="checkQuiz('quiz-expert', 'b')">Soumettre</button>
+            </form>
+            <div class="feedback" data-explanation="Lambda exécute du code sans gérer de serveurs."></div>
+        </div>
+    </section>
+    <section id="exemples">
+        <h2>Exemples dans la vie courante</h2>
+        <h3>Netflix</h3>
+        <p>Utilise AWS pour scaler le streaming : Ajoute serveurs pendant les pics comme une nouvelle série populaire.</p>
+        <h3>Google Drive</h3>
+        <p>SaaS pour stockage : Partagez des fichiers avec collaborateurs en temps réel.</p>
+        <h3>Zoom</h3>
+        <p>Cloud hybride pour visioconférences : Gère des millions d'utilisateurs avec scalabilité.</p>
+        <img src="https://www.padok.fr/hubfs/Imported_Blog_Media/gcp-x-azure-x-aws-2.png" alt="Exemples de fournisseurs en action">
+        <div class="quiz">
+            <h4>Quiz 10 : Exemples</h4>
+            <form id="quiz-exemples">
+                <p>Quel service utilise Netflix ?</p>
+                <label><input type="radio" name="answer" value="a"> AWS</label><br>
+                <label><input type="radio" name="answer" value="b"> Local servers</label><br>
+                <label><input type="radio" name="answer" value="c"> Aucun</label><br>
+                <button type="button" onclick="checkQuiz('quiz-exemples', 'a')">Soumettre</button>
+            </form>
+            <div class="feedback" data-explanation="Netflix s'appuie sur AWS pour son infrastructure scalable."></div>
+        </div>
+    </section>
+    <section id="activites">
+        <h2>Activités pratiques</h2>
+        <h3>Activité 1 : Créer un compte</h3>
+        <p>Inscrivez-vous sur AWS Free Tier, lancez une EC2 gratuite et connectez-vous via SSH.</p>
+        <h3>Activité 2 : Projet simple</h3>
+        <p>Déployez un site web statique sur S3 : Uploadez HTML et configurez comme website.</p>
+        <h3>Activité avancée : Auto-scaling</h3>
+        <p>Créez un auto-scaling group avec load balancer sur AWS.</p>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/-q5XShgJcQk" title="Introduction au Cloud Computing" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </section>
+    <section id="conclusion">
+        <h2>Conclusion</h2>
+        <p>Le cloud computing transforme l'informatique en rendant les ressources accessibles, scalable et économiques. De débutant à expert, maîtrisez ces concepts pour innover. Poursuivez avec des certifications comme AWS Certified Solutions Architect pour devenir un hero du cloud.</p>
+        <p>Pour approfondir, consultez des ressources comme la documentation AWS ou des cours sur Coursera.</p>
+    </section>
+</body>
+</html>
